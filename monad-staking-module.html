@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Bergschneider — Monad Staking Module</title>
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Archivo|Roboto&display=swap" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="reference-page">
+  <div class="navbar">
+    <a href="/"> Home </a>
+    <a href="./selected-work.html"> Selected Work </a>
+    <a href="./misc.html"> Miscellaneous </a>
+  </div>
+
+  <div class="row">
+    <div class="side">
+      <p style="text-align:center;"><img src="css/face2026.png" width="200" height="auto" alt="John Bergschneider"></p><br>
+      <h3>John Bergschneider</h3>
+      <p style="text-align:center; line-height:1.8;">
+        <a href="https://github.com/jhb10c">GitHub</a><br>
+        <a href="mailto:jhb10c@protonmail.com">Email</a>
+      </p>
+    </div>
+
+    <div class="main">
+      <h2>Monad Staking Module</h2>
+      <p>I designed and implemented the staking precompile for Monad. The system shipped to mainnet and has secured up to $400M in staked assets.</p>
+
+      <h4>Project Summary</h4>
+      <p>I developed numerous prototypes and presented design tradeoffs to build agreement around the design. The work covered the interface between consensus and execution, validator signature-verification requirements, and accounting for delegation, rewards, and withdrawals.</p>
+      <p>Monad’s consensus and execution advance asynchronously and can have different views of the current epoch. I designed a snapshotting system to define when execution-side staking changes become effective in consensus. Afterwards, delegation and reward accounting were adapted to this snapshot progression. Reward distribution scales with the number of validators, avoiding the need to update every delegator whenever rewards are distributed.</p>
+      <p>With substantial value held in escrow, the protocol required explicit solvency invariants connecting delegator positions, validator stake, and the net staking liabilities. I defined these invariants and assisted with model-based differential testing to validate the implementation against an executable model.</p>
+
+      <p>I worked with three other engineers on the production implementation and the model-based invariant validation.</p>
+
+      <h4>Links</h4>
+      <ul class="work-links">
+        <li><a href="https://github.com/category-labs/monad/tree/main/category/execution/monad/staking">Staking implementation</a></li>
+        <li><a href="https://docs.monad.xyz/reference/staking/overview">Staking protocol overview</a></li>
+        <li><a href="https://www.category.xyz/blogs/from-invariants-to-oracles">From Invariants to Oracles</a></li>
+        <li><a href="https://github.com/monad-crypto/MIPs/blob/main/MIPs/MIP-11.md">MIP-11: Priority-fee distribution</a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Bergschneider — MIP-8: Page-ified Storage State</title>
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Archivo|Roboto&display=swap" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="reference-page">
+  <div class="navbar">
+    <a href="/"> Home </a>
+    <a href="./selected-work.html"> Selected Work </a>
+    <a href="./misc.html"> Miscellaneous </a>
+  </div>
+
+  <div class="row">
+    <div class="side">
+      <p style="text-align:center;"><img src="css/face2026.png" width="200" height="auto" alt="John Bergschneider"></p><br>
+      <h3>John Bergschneider</h3>
+      <p style="text-align:center; line-height:1.8;">
+        <a href="https://github.com/jhb10c">GitHub</a><br>
+        <a href="mailto:jhb10c@protonmail.com">Email</a>
+      </p>
+    </div>
+
+    <div class="main">
+      <h2>MIP-8: Page-ified Storage State</h2>
+      <p>I designed and led the implementation of MIP-8. This improvement aligns EVM storage with database pages. The design replaces one-slot-per-page storage with pages holding up to 128 adjacent slots.</p>
+
+      <h4>Project Summary</h4>
+      <p>There was a known mismatch between the EVM’s individual 32-byte storage accesses and the database’s 4 KB pages. I introduced a page abstraction to the EVM that addressed this gap while retaining existing execution semantics.</p>
+
+      <p>MIP-8 aligns storage commitments and access pricing with these pages. Accessing one slot warms the page which makes subsequent accesses to nearby slots cheaper. The design connects application data layout and physical storage costs to improve page utilization for densely populated storage.</p>
+
+      <p>To handle sparsely populated pages efficiently, I developed a sparse Merkle commitment scheme that computes page commitments without storing intermediate hashes.</p>
+
+      <p>I worked with the database team on the production C++ implementation and the formal verification team on mechanizing the commitment’s security properties in Rocq.</p>
+      <h4>Links</h4>
+      <ul class="work-links">
+        <li><a href="https://github.com/monad-crypto/MIPs/blob/main/MIPs/MIP-8.md">MIP-8: Page-ified Storage State</a></li>
+        <li><a href="https://category-labs.github.io/category-research/formalverif/blogs/frontier-models/appendix-mip8.html">Formal verification</a></li>
+        <li><a href="https://github.com/category-labs/monad/blob/d3d32b5d4bc6388b7cb0ad93c9e65c64870ac6f4/category/execution/monad/db/storage_page.cpp">Storage page implementation</a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
